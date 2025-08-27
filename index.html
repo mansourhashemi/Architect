@@ -3,49 +3,48 @@
  <head> 
   <meta charset="UTF-8"> 
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-  <title>استودیو معماری آرکا | طراحی حرفه‌ای فضاهای مدرن</title> <!-- فونت وزیر --> 
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css"> 
+  <title>گالری معماری آرت‌اسپیس | ترکیب هنر و معماری</title> 
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet"> 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
   <style>
-        /* Reset و فونت‌ها */
+        :root {
+            --primary: #2A2D43; /* آبی-خاکستری تیره */
+            --secondary: #D4B483; /* بژ طلایی */
+            --accent: #C44536; /* قرمز-نارنجی */
+            --neutral: #EDEBE6; /* کرم روشن */
+            --dark: #1A1A1A; /* مشکی */
+        }
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Vazirmatn, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        :root {
-            --primary: #6A0DAD; /* بنفش اصلی */
-            --secondary: #D4AF37; /* طلایی */
-            --dark: #1A1A2E; /* خاکستری تیره */
-            --light: #F5F5F5; /* سفید روشن */
-            --accent: #8A2BE2; /* بنفش روشن */
+            font-family: Vazirmatn, sans-serif;
         }
         
         body {
-            background-color: var(--light);
+            background-color: var(--neutral);
             color: var(--dark);
             line-height: 1.6;
         }
         
         /* هدر و ناوبری */
         header {
-            background: linear-gradient(to right, var(--dark), var(--primary));
-            color: var(--light);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--neutral);
             padding: 1rem 2rem;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         }
         
         .header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
         
@@ -55,14 +54,11 @@
         }
         
         .logo h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-right: 10px;
-            color: var(--secondary);
-        }
-        
-        .logo span {
-            color: var(--light);
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         
         nav ul {
@@ -71,15 +67,16 @@
         }
         
         nav ul li {
-            margin-left: 2rem;
+            margin-left: 2.5rem;
         }
         
         nav ul li a {
-            color: var(--light);
+            color: var(--neutral);
             text-decoration: none;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: all 0.3s ease;
             position: relative;
+            padding: 0.5rem 0;
         }
         
         nav ul li a:hover {
@@ -90,11 +87,11 @@
             content: '';
             position: absolute;
             width: 0;
-            height: 2px;
-            bottom: -5px;
+            height: 3px;
+            bottom: 0;
             right: 0;
             background-color: var(--secondary);
-            transition: width 0.3s;
+            transition: all 0.3s ease;
         }
         
         nav ul li a:hover::after {
@@ -103,7 +100,7 @@
         
         /* بخش هیرو */
         .hero {
-            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(106, 13, 173, 0.8)), url('https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=1800&q=80');
+            background: linear-gradient(rgba(42, 45, 67, 0.85), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1800&q=80');
             background-size: cover;
             background-position: center;
             height: 100vh;
@@ -111,94 +108,101 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            color: var(--light);
-            padding: 0 1rem;
+            color: var(--neutral);
+            padding: 0 2rem;
             margin-top: 80px;
         }
         
         .hero-content {
-            max-width: 800px;
+            max-width: 900px;
         }
         
         .hero h2 {
             font-size: 3.5rem;
             margin-bottom: 1.5rem;
             font-weight: 800;
+            line-height: 1.2;
         }
         
         .hero p {
             font-size: 1.2rem;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             line-height: 1.8;
+            opacity: 0.9;
         }
         
         .btn {
             display: inline-block;
-            background-color: var(--secondary);
-            color: var(--dark);
-            padding: 0.8rem 2rem;
-            border-radius: 30px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            color: var(--neutral);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid var(--secondary);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 180, 131, 0.3);
         }
         
         .btn:hover {
-            background-color: transparent;
-            color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 180, 131, 0.4);
         }
         
         /* بخش خدمات */
         .services {
-            padding: 5rem 2rem;
-            max-width: 1200px;
+            padding: 6rem 2rem;
+            max-width: 1400px;
             margin: 0 auto;
         }
         
         .section-title {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
         }
         
         .section-title h2 {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             color: var(--primary);
             position: relative;
             display: inline-block;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
         
         .section-title h2::after {
             content: '';
             position: absolute;
-            width: 50%;
-            height: 3px;
-            background-color: var(--secondary);
-            bottom: -10px;
-            left: 25%;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            bottom: -15px;
+            left: 20%;
+            border-radius: 2px;
         }
         
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
         }
         
         .service-card {
             background-color: white;
-            border-radius: 10px;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
         }
         
         .service-card:hover {
             transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
         }
         
         .service-img {
-            height: 200px;
+            height: 220px;
             overflow: hidden;
         }
         
@@ -206,7 +210,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
+            transition: transform 0.5s ease;
         }
         
         .service-card:hover .service-img img {
@@ -214,45 +218,142 @@
         }
         
         .service-content {
-            padding: 1.5rem;
+            padding: 2rem;
         }
         
         .service-content h3 {
             color: var(--primary);
             margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+        
+        .service-content p {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .service-icon {
+            position: absolute;
+            top: -20px;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
             font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(212, 180, 131, 0.3);
+        }
+        
+        .service-details {
+            background-color: rgba(212, 180, 131, 0.1);
+            border-radius: 10px;
+            padding: 0;
+            margin-top: 1.5rem;
+            border-right: 4px solid var(--accent);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .service-details.active {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+        
+        .service-details h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .service-details ul {
+            list-style: none;
+            padding-right: 1rem;
+        }
+        
+        .service-details ul li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+        
+        .service-details ul li:before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+        
+        .details-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        
+        .details-btn:hover {
+            background: var(--primary);
+            color: var(--neutral);
+        }
+        
+        .details-btn i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .details-btn.active i {
+            transform: rotate(180deg);
         }
         
         /* بخش پروژه‌ها */
         .projects {
-            background-color: var(--dark);
-            padding: 5rem 2rem;
-            color: var(--light);
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+            padding: 6rem 2rem;
         }
         
         .projects .section-title h2 {
-            color: var(--secondary);
+            color: var(--primary);
         }
         
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
             margin: 0 auto;
         }
         
         .project-card {
-            border-radius: 10px;
+            border-radius: 15px;
             overflow: hidden;
             position: relative;
-            height: 300px;
+            height: 350px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
         }
         
         .project-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover img {
+            transform: scale(1.05);
         }
         
         .project-overlay {
@@ -265,9 +366,9 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 1.5rem;
+            padding: 2rem;
             opacity: 0;
-            transition: opacity 0.3s;
+            transition: all 0.3s ease;
         }
         
         .project-card:hover .project-overlay {
@@ -275,63 +376,42 @@
         }
         
         .project-overlay h3 {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             margin-bottom: 0.5rem;
+            color: white;
         }
         
-        /* بخش درباره ما */
-        .about {
-            padding: 5rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-        
-        .about-img {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .about-img img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        
-        .about-content h2 {
-            color: var(--primary);
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .about-content p {
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
+        .project-overlay p {
+            color: rgba(255, 255, 255, 0.9);
         }
         
         /* بخش تماس */
         .contact {
-            background: linear-gradient(to right, var(--dark), var(--primary));
-            padding: 5rem 2rem;
-            color: var(--light);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 6rem 2rem;
+            color: var(--neutral);
         }
         
         .contact-container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 4rem;
         }
         
         .contact-info h2 {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             margin-bottom: 1.5rem;
-            color: var(--secondary);
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .contact-info > p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
         }
         
         .contact-details {
@@ -339,91 +419,131 @@
         }
         
         .contact-details p {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
+            font-size: 1.1rem;
         }
         
         .contact-details i {
-            margin-left: 10px;
+            margin-left: 15px;
             color: var(--secondary);
-            font-size: 1.2rem;
+            font-size: 1.5rem;
+            width: 30px;
         }
         
         .contact-form input,
         .contact-form textarea {
             width: 100%;
-            padding: 0.8rem;
+            padding: 1.2rem;
             margin-bottom: 1.5rem;
             border: none;
-            border-radius: 5px;
+            border-radius: 10px;
             background-color: rgba(255, 255, 255, 0.1);
-            color: var(--light);
+            color: var(--neutral);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px var(--secondary);
         }
         
         .contact-form textarea {
-            height: 150px;
+            height: 180px;
             resize: vertical;
         }
         
         .contact-form button {
-            background-color: var(--secondary);
-            color: var(--dark);
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            color: var(--neutral);
             border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 30px;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
             cursor: pointer;
             font-weight: 600;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(212, 180, 131, 0.3);
         }
         
         .contact-form button:hover {
-            background-color: var(--light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 180, 131, 0.4);
         }
         
         /* فوتر */
         footer {
             background-color: var(--dark);
-            color: var(--light);
-            padding: 2rem;
+            color: var(--neutral);
+            padding: 4rem 2rem 2rem;
             text-align: center;
         }
         
         .footer-content {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
         
         .social-icons {
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
         }
         
         .social-icons a {
-            color: var(--light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: var(--neutral);
+            border-radius: 50%;
             font-size: 1.5rem;
             margin: 0 10px;
-            transition: color 0.3s;
+            transition: all 0.3s ease;
+            text-decoration: none;
         }
         
         .social-icons a:hover {
-            color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(212, 180, 131, 0.4);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
         }
         
         /* رسپانسیو */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+        }
+        
         @media (max-width: 768px) {
             nav ul {
                 display: none;
             }
             
             .hero h2 {
-                font-size: 2.5rem;
+                font-size: 2.2rem;
             }
             
-            .about {
-                grid-template-columns: 1fr;
+            .hero p {
+                font-size: 1.1rem;
             }
             
-            .contact-container {
+            .services-grid, .projects-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -433,14 +553,13 @@
   <header> 
    <div class="header-container"> 
     <div class="logo"> 
-     <h1>آرکا <span>استودیو</span></h1> 
+     <h1>آرت‌اسپیس</h1> 
     </div> 
     <nav> 
      <ul> 
       <li><a href="#home">خانه</a></li> 
       <li><a href="#services">خدمات</a></li> 
       <li><a href="#projects">پروژه‌ها</a></li> 
-      <li><a href="#about">درباره ما</a></li> 
       <li><a href="#contact">تماس</a></li> 
      </ul> 
     </nav> 
@@ -448,8 +567,8 @@
   </header> <!-- بخش هیرو --> 
   <section class="hero" id="home"> 
    <div class="hero-content"> 
-    <h2>خلاقیت در طراحی، استحکام در اجرا</h2> 
-    <p>استودیو معماری آرکا با بیش از ۱۵ سال تجربه در طراحی و اجرای پروژه‌های مسکونی، تجاری و اداری، فضایی منحصر به فرد برای زندگی و کار شما خلق می‌کند.</p> <a href="#contact" class="btn">درخواست مشاوره</a> 
+    <h2>ترکیب هنر و معماری در فضای زندگی</h2> 
+    <p>استودیو معماری آرت‌اسپیس با نگاهی هنرمندانه و تخصصی، فضایی منحصر به فرد برای زندگی و کار شما خلق می‌کند.</p> <a href="#contact" class="btn">درخواست مشاوره رایگان</a> 
    </div> 
   </section> <!-- بخش خدمات --> 
   <section class="services" id="services"> 
@@ -458,30 +577,69 @@
    </div> 
    <div class="services-grid"> 
     <div class="service-card"> 
+     <div class="service-icon"> <i class="fas fa-home"></i> 
+     </div> 
      <div class="service-img"> 
-      <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="طراحی داخلی"> 
+      <img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="طراحی داخلی"> 
      </div> 
      <div class="service-content"> 
       <h3>طراحی داخلی</h3> 
-      <p>طراحی داخلی مدرن و کاربردی با توجه به اصول ارگونومی و سلیقه شما</p> 
+      <p>طراحی داخلی مدرن و کاربردی با توجه به اصول ارگونومی و سلیقه شما، با استفاده از بهترین متریال و رنگ‌ها</p> 
+      <div class="service-details" id="details1"> 
+       <h4>جزئیات عملیات:</h4> 
+       <ul> 
+        <li>طراحی پلان و نقشه‌های فنی</li> 
+        <li>انتخاب رنگ‌ها و متریال</li> 
+        <li>طراحی مبلمان و دکوراسیون</li> 
+        <li>نظارت بر اجرا و پیاده‌سازی</li> 
+        <li>مشاوره در انتخاب نورپردازی</li> 
+        <li>طراحی اختصاصی برای فضای شما</li> 
+       </ul> 
+      </div> <button class="details-btn" onclick="toggleDetails('details1', this)"> جزئیات بیشتر <i class="fas fa-chevron-down"></i> </button> 
      </div> 
     </div> 
     <div class="service-card"> 
+     <div class="service-icon"> <i class="fas fa-building"></i> 
+     </div> 
      <div class="service-img"> 
-      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="طراحی نمای ساختمان"> 
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="طراحی نمای ساختمان"> 
      </div> 
      <div class="service-content"> 
       <h3>طراحی نما</h3> 
-      <p>طراحی نماهای مدرن و کلاسیک با استفاده از بهترین مصالح و ایده‌های خلاقانه</p> 
+      <p>طراحی نماهای مدرن و کلاسیک با استفاده از بهترین مصالح و ایده‌های خلاقانه برای ایجاد هویت منحصر به فرد</p> 
+      <div class="service-details" id="details2"> 
+       <h4>جزئیات عملیات:</h4> 
+       <ul> 
+        <li>مطالعات اقلیمی و محیطی</li> 
+        <li>طراحی سه بعدی و رندرینگ</li> 
+        <li>انتخاب مصالح و متریال نما</li> 
+        <li>نظارت بر اجرای نما</li> 
+        <li>آنالیز هزینه و بودجه‌بندی</li> 
+        <li>مشاوره در دریافت مجوزها</li> 
+       </ul> 
+      </div> <button class="details-btn" onclick="toggleDetails('details2', this)"> جزئیات بیشتر <i class="fas fa-chevron-down"></i> </button> 
      </div> 
     </div> 
     <div class="service-card"> 
+     <div class="service-icon"> <i class="fas fa-seedling"></i> 
+     </div> 
      <div class="service-img"> 
-      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="طراحی محوطه و فضای سبز"> 
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="طراحی محوطه و فضای سبز"> 
      </div> 
      <div class="service-content"> 
       <h3>محوطه و فضای سبز</h3> 
-      <p>طراحی فضای سبز و محوطه سازی با در نظر گرفتن المان‌های طبیعی و معماری</p> 
+      <p>طراحی فضای سبز و محوطه سازی با در نظر گرفتن المان‌های طبیعی و معماری برای ایجاد محیطی آرامش‌بخش</p> 
+      <div class="service-details" id="details3"> 
+       <h4>جزئیات عملیات:</h4> 
+       <ul> 
+        <li>طراحی پلان محوطه و فضای سبز</li> 
+        <li>انتخاب گیاهان و درختان مناسب</li> 
+        <li>طراحی المان‌های آبی و نورپردازی</li> 
+        <li>نظارت بر اجرای فضای سبز</li> 
+        <li>طراحی سیستم آبیاری هوشمند</li> 
+        <li>مشاوره در نگهداری فضای سبز</li> 
+       </ul> 
+      </div> <button class="details-btn" onclick="toggleDetails('details3', this)"> جزئیات بیشتر <i class="fas fa-chevron-down"></i> </button> 
      </div> 
     </div> 
    </div> 
@@ -492,36 +650,26 @@
    </div> 
    <div class="projects-grid"> 
     <div class="project-card"> 
-     <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="ویلای مدرن"> 
+     <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="ویلای مدرن"> 
      <div class="project-overlay"> 
       <h3>ویلای مدرن</h3> 
-      <p>تهران، فرمانیه</p> 
+      <p>تهران، فرمانیه | ۴۵۰ متر مربع</p> 
      </div> 
     </div> 
     <div class="project-card"> 
-     <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="دفتر کار اداری"> 
+     <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="دفتر کار اداری"> 
      <div class="project-overlay"> 
       <h3>دفتر کار اداری</h3> 
-      <p>تهران، سعادت آباد</p> 
+      <p>تهران، سعادت آباد | ۸۰۰ متر مربع</p> 
      </div> 
     </div> 
     <div class="project-card"> 
-     <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="آپارتمان مسکونی"> 
+     <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="آپارتمان مسکونی"> 
      <div class="project-overlay"> 
       <h3>آپارتمان مسکونی</h3> 
-      <p>کرج، جهانشهر</p> 
+      <p>کرج، جهانشهر | ۱۲۰۰ متر مربع</p> 
      </div> 
     </div> 
-   </div> 
-  </section> <!-- بخش درباره ما --> 
-  <section class="about" id="about"> 
-   <div class="about-img"> 
-    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="درباره استودیو آرکا"> 
-   </div> 
-   <div class="about-content"> 
-    <h2>درباره استودیو آرکا</h2> 
-    <p>استودیو معماری آرکا در سال ۱۳۸۵ با هدف ایجاد تحول در طراحی فضاهای مسکونی و تجاری تأسیس شد. ما با تیمی متشکل از معماران خلاق، مهندسین مجرب و طراحان داخلی حرفه‌ای، پروژه‌های متنوعی را در سراسر ایران به انجام رسانده‌ایم.</p> 
-    <p>رویکرد ما در طراحی، تلفیق هنر و فناوری با در نظر گرفتن نیازهای کارفرما و شرایط محیطی است. ما به دنبال خلق فضاهایی هستیم که نه تنها زیبا و کاربردی باشند، بلکه هویت منحصر به فردی داشته باشند.</p> <a href="#contact" class="btn">تماس با ما</a> 
    </div> 
   </section> <!-- بخش تماس --> 
   <section class="contact" id="contact"> 
@@ -532,7 +680,7 @@
      <div class="contact-details"> 
       <p><i class="fas fa-map-marker-alt"></i> تهران، خیابان ولیعصر، پلاک ۱۲۳۴</p> 
       <p><i class="fas fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</p> 
-      <p><i class="fas fa-envelope"></i> info@arca-studio.ir</p> 
+      <p><i class="fas fa-envelope"></i> info@artspace.ir</p> 
       <p><i class="fas fa-clock"></i> شنبه تا چهارشنبه: ۸ صبح تا ۵ عصر</p> 
      </div> 
     </div> 
@@ -544,12 +692,14 @@
      </form> 
     </div> 
    </div> 
-  </section> <!-- فوتر --> 
+  </section> <!-- فوтер --> 
   <footer> 
    <div class="footer-content"> 
     <div class="social-icons"> <a href="#"><i class="fab fa-instagram"></i></a> <a href="#"><i class="fab fa-telegram"></i></a> <a href="#"><i class="fab fa-linkedin"></i></a> <a href="#"><i class="fab fa-twitter"></i></a> 
     </div> 
-    <p>کلیه حقوق مادی و معنوی این وب‌سایت متعلق به استودیو معماری آرکا می‌باشد.</p> 
+    <div class="copyright"> 
+     <p>کلیه حقوق مادی و معنوی این وب‌سایت متعلق به استودیو معماری آرت‌اسپیس می‌باشد. © ۱۴۰۲</p> 
+    </div> 
    </div> 
   </footer> 
   <script>
@@ -567,6 +717,20 @@
                 });
             });
         });
+        
+        // تابع برای نمایش/مخفی کردن جزئیات
+        function toggleDetails(detailsId, button) {
+            const detailsElement = document.getElementById(detailsId);
+            detailsElement.classList.toggle('active');
+            button.classList.toggle('active');
+            
+            // تغییر متن دکمه
+            if (detailsElement.classList.contains('active')) {
+                button.innerHTML = 'بستن جزئیات <i class="fas fa-chevron-up"></i>';
+            } else {
+                button.innerHTML = 'جزئیات بیشتر <i class="fas fa-chevron-down"></i>';
+            }
+        }
     </script> 
  </body>
 </html>
